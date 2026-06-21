@@ -1,0 +1,28 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Large model caches + raw dataset downloads
+models/
+hf_cache/
+nltk_data/
+*.bin
+data/raw/
+data/processed/*.parquet
+*_log.txt
+
+# Build artifacts
+paper/*.pdf
+paper/*.rendered.html
+!figures/*.png
+
+# moat — humanizer-specific probes, NEVER public
+probe_humanizer.py
+detector_val.py
+/tmp/cohtest-data.json
