@@ -25,4 +25,5 @@ paper/*.rendered.html
 # moat — humanizer-specific probes, NEVER public
 probe_humanizer.py
 detector_val.py
+detector_val2.py
 /tmp/cohtest-data.json

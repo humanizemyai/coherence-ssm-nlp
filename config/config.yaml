@@ -1,0 +1,41 @@
+# Coherence as Self-Similarity — study configuration
+
+embed:
+  encoders:
+    - sentence-transformers/all-MiniLM-L6-v2   # primary (384-d)
+    # - thenlper/gte-base                       # second encoder for robustness (full study)
+  device: auto          # cuda > mps > cpu
+  max_sentences: 200    # cap very long docs (keeps SSM O(n^2) bounded)
+  min_sentences: 5      # drop docs too short for trajectory / SSM statistics
+
+ssm:
+  rqa_threshold: 0.5         # cosine threshold for the recurrence plot (RR/DET/LAM)
+  rqa_min_line: 2            # min diagonal/vertical line length for determinism/laminarity
+  foote_kernels: [4, 8, 16]  # checkerboard half-widths = multi-scale nesting (family C)
+  max_lag_frac: 0.5          # lag-autocorrelation profile up to this fraction of length
+
+rq1:                         # predict human coherence judgments
+  asap_sets: [1, 2, 8]       # holistic-score proxy until GCDC lands
+  asap_n_per_set: 400
+  discrimination_perms: 20   # random sentence permutations per doc (no human labels needed)
+  min_words: 120
+  seed: 42
+
+rq2:                         # human vs LLM divergence
+  hc3_config: reddit_eli5     # multi-sentence answers (open_qa too short for sentence-trajectory geometry)
+  hc3_n_per_class: 150
+  mage_min_words: 60
+  mage_max_per_cell: 300
+  min_words: 40
+  seed: 42
+
+eval:
+  cv_folds: 5
+  seed: 42
+
+gcdc:
+  # GCDC (Lai & Tetreault 2018) is access-gated. Drop the released CSVs here when granted;
+  # the loader auto-activates. Expects {Domain}_{train,test}.csv with a text column +
+  # expert/crowd coherence ratings (loader is tolerant to the exact column names).
+  dir: data/raw/gcdc
+  domains: [Clinton, Enron, Yahoo, Yelp]

@@ -1,0 +1,145 @@
+{
+  "encoder": "thenlper/gte-base",
+  "device": "mps",
+  "rq1": {
+    "discrimination": {
+      "n_docs": 250,
+      "perms": 20,
+      "scalars": {
+        "adj_sim": {
+          "orig_gt_perm": 0.905,
+          "strength": 0.405
+        },
+        "curvature": {
+          "orig_gt_perm": 0.114,
+          "strength": 0.386
+        },
+        "recur_lag2plus": {
+          "orig_gt_perm": 0.295,
+          "strength": 0.205
+        },
+        "hier_contrast": {
+          "orig_gt_perm": 0.856,
+          "strength": 0.356
+        },
+        "lexical_cohesion": {
+          "orig_gt_perm": 0.8,
+          "strength": 0.3
+        },
+        "offdiag_mean": {
+          "orig_gt_perm": 0.503,
+          "strength": 0.003
+        }
+      }
+    },
+    "asap_proxy": {
+      "n": 1186,
+      "spearman": {
+        "adj_sim": -0.112,
+        "curvature": 0.108,
+        "recur_lag2plus": -0.204,
+        "lag_decay": 0.212,
+        "hier_contrast": 0.275,
+        "hier_persistence": -0.085,
+        "self_affinity": 0.005,
+        "lexical_cohesion": -0.249,
+        "entity_graph_adj": -0.181
+      },
+      "incremental_selfsim_over_baseline": {
+        "cv_r2_base": 0.3497,
+        "cv_r2_full": 0.3549,
+        "cv_r2_delta": 0.0051,
+        "F": 2.846,
+        "p": 9.506157646404272e-05
+      },
+      "incremental_selfsim_over_length_only": {
+        "cv_r2_base": 0.2545,
+        "cv_r2_full": 0.2367,
+        "cv_r2_delta": -0.0178,
+        "F": 9.037,
+        "p": 2.0861587338771362e-22
+      }
+    },
+    "gcdc": "not_available (access request pending)"
+  },
+  "rq2": {
+    "hc3": {
+      "n": [
+        84,
+        130
+      ],
+      "auc": {
+        "baseline": 0.892,
+        "smooth": 0.892,
+        "ssm": 0.936,
+        "hier": 0.616,
+        "selfsim": 0.947,
+        "all": 0.944
+      },
+      "cohens_d_ai_minus_human": {
+        "adj_sim": 1.663,
+        "curvature": -1.447,
+        "recur_lag2plus": 1.765,
+        "offdiag_mean": 1.84,
+        "rqa_det": -0.16,
+        "hier_contrast": -0.46,
+        "self_affinity": 0.196,
+        "lexical_cohesion": 1.239
+      }
+    },
+    "mage_raw": {
+      "n": [
+        254,
+        278
+      ],
+      "auc": {
+        "baseline": 0.758,
+        "smooth": 0.704,
+        "ssm": 0.785,
+        "hier": 0.72,
+        "selfsim": 0.818,
+        "all": 0.842
+      },
+      "cohens_d_ai_minus_human": {
+        "adj_sim": 0.404,
+        "curvature": -0.284,
+        "recur_lag2plus": 0.643,
+        "offdiag_mean": 0.66,
+        "rqa_det": 0.115,
+        "hier_contrast": -0.339,
+        "self_affinity": 0.346,
+        "lexical_cohesion": -0.06
+      }
+    },
+    "mage_para": {
+      "n": [
+        254,
+        286
+      ],
+      "auc": {
+        "baseline": 0.736,
+        "smooth": 0.666,
+        "ssm": 0.742,
+        "hier": 0.649,
+        "selfsim": 0.773,
+        "all": 0.806
+      },
+      "cohens_d_ai_minus_human": {
+        "adj_sim": 0.321,
+        "curvature": -0.19,
+        "recur_lag2plus": 0.512,
+        "offdiag_mean": 0.548,
+        "rqa_det": 0.171,
+        "hier_contrast": -0.207,
+        "self_affinity": 0.295,
+        "lexical_cohesion": -0.164
+      }
+    },
+    "mage_domains": [
+      "cnn",
+      "dialogsum",
+      "imdb",
+      "pubmed"
+    ]
+  }
+}
